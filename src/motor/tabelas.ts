@@ -145,6 +145,13 @@ export type ReducaoPercentual = (typeof REDUCOES)[number]["percentual"];
 export const TETO_NANOEMPREENDEDOR_ANUAL = 40500;
 
 /**
+ * Limite anual de faturamento do MEI vigente em dez/2026. É regra própria
+ * do MEI, fora da reforma do consumo, e muda por lei — conferir o valor
+ * atual antes de decidir. Usado só para orientar (aviso de cota).
+ */
+export const LIMITE_MEI_ANUAL = 81000;
+
+/**
  * Parcela de IBS/CBS dentro do DAS do Simples puro, como % da guia,
  * em 2027–2028 (comércio). Fonte secundária — conferir a tabela oficial
  * do anexo/faixa antes de decidir. É também a base do crédito que o

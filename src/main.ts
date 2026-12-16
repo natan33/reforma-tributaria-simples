@@ -22,6 +22,12 @@ import {
 } from "./motor/calculo.js";
 import { ALERTAS_ANTI_GOLPE, CHECKLISTS } from "./motor/checklist.js";
 import {
+  EXEMPLOS_ORIENTACAO,
+  PAGAR_MENOS_DO_JEITO_CERTO,
+  QUEM_PROCURAR_E_COMO_PAGAR,
+  planoOrientacao,
+} from "./motor/orientacao.js";
+import {
   ALIQUOTAS_POR_ANO,
   REDUCOES,
   TETO_NANOEMPREENDEDOR_ANUAL,
@@ -258,7 +264,8 @@ function mostrarPergunta2(): void {
     placeholder: "Ex.: 5.000",
     exemplos: [
       { rotulo: "R$ 3 mil", valor: 3000 },
-      { rotulo: "R$ 5 mil", valor: 5000 },
+      { rotulo: "R$ 4.500", valor: 4500 },
+      { rotulo: "R$ 7 mil", valor: 7000 },
       { rotulo: "R$ 15 mil", valor: 15000 },
       { rotulo: "R$ 50 mil", valor: 50000 },
     ],
@@ -540,6 +547,29 @@ function secaoAntiGolpe(): string {
     </section>`;
 }
 
+function secaoOrientacao(): string {
+  const plano = planoOrientacao(estado.escolha ?? "nao-sei", estado.vendas ?? 0);
+  const lista = (itens: { titulo: string; detalhe: string }[]) =>
+    itens.map((i) => `<article class="alerta neutro"><h4>${i.titulo}</h4><p>${i.detalhe}</p></article>`).join("");
+  return `
+    <section aria-labelledby="titulo-plano">
+      <h3 id="titulo-plano">${plano.titulo}</h3>
+      ${plano.linhas.map((linha) => `<p>${linha}</p>`).join("")}
+    </section>
+    <details>
+      <summary>Exemplos para você se localizar</summary>
+      ${lista(EXEMPLOS_ORIENTACAO)}
+    </details>
+    <details>
+      <summary>Como pagar menos imposto do jeito certo</summary>
+      ${lista(PAGAR_MENOS_DO_JEITO_CERTO)}
+    </details>
+    <details>
+      <summary>Quem procurar e como pagar</summary>
+      ${lista(QUEM_PROCURAR_E_COMO_PAGAR)}
+    </details>`;
+}
+
 function mostrarResultado(abrirDetalhes = false): void {
   const escolha = estado.escolha;
   const vendas = estado.vendas ?? 0;
@@ -615,6 +645,7 @@ function mostrarResultado(abrirDetalhes = false): void {
       }
       <button type="button" class="botao-grande secundario" id="abrir-golpe" aria-expanded="false" aria-controls="secao-golpe">Não caia em golpe</button>
     </div>
+    ${secaoOrientacao()}
     ${perfilChecklist ? secaoChecklist(perfilChecklist) : ""}
     ${secaoAntiGolpe()}
     <details id="comparar">

@@ -240,6 +240,7 @@ tr.destaque { outline: 2px solid var(--destaque); font-weight: 700; }
   padding: 0.4rem 0 0.4rem 1rem;
   margin: 1rem 0;
 }
+.alerta.neutro { border-left-color: var(--destaque); }
 
 footer { margin-top: 3rem; }
 a { color: var(--destaque); }
