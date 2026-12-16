@@ -6,11 +6,15 @@ a entender a reforma tributária do consumo (os impostos novos **IBS** e
 
 ## Em palavras simples: o que ele faz?
 
-1. **Calculadora "quanto vou pagar?"** — você escolhe seu perfil
-   (nanoempreendedor, MEI, Simples puro, Simples híbrido ou regime regular),
-   diz quanto fatura e quanto compra com nota por mês, e o site estima
-   quanto pagaria de imposto e quanto crédito seu cliente aproveitaria.
-   Também compara todos os perfis com os mesmos números.
+1. **Calculadora "quanto vou pagar?"** — fluxo simples em passos, uma
+   pergunta por tela, com botões grandes: "Quem é você?" (sem CNPJ, MEI,
+   Simples ou empresa maior — ou "não sei", que mostra exemplos rotulados),
+   "Quanto você vende por mês?" e, só para Simples/empresa maior, "Quanto
+   você gasta comprando com nota?" (vira desconto). O resultado vem em
+   número grande e frase simples para 2027; comparativo de perfis (inclui o
+   Simples híbrido), ano, redução e premissas ficam recolhidos em
+   "Comparar com outros tipos" e "Ver detalhes / ajustar", depois do
+   resultado.
 2. **Checklist de adaptação** — lista do que fazer, em que ordem e até
    quando, para cada perfil (nota fiscal, cadastro de produtos, preço,
    caixa, janela do Simples híbrido).

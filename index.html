@@ -4,123 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reforma Tributária sem complicação — quanto vou pagar?</title>
-  <meta name="description" content="Calculadora educativa da reforma tributária do consumo (IBS/CBS): quanto você pagaria em cada perfil, checklist de adaptação e alertas anti-golpe, em linguagem simples." />
+  <meta name="description" content="Responda 2 ou 3 perguntas simples e veja, em linguagem do dia a dia, quanto você pagaria com os impostos novos (IBS/CBS) em 2027. Conta educativa, sem cadastro." />
   <link rel="stylesheet" href="src/estilo.css" />
 </head>
 <body>
   <header>
-    <h1>Reforma tributária sem complicação</h1>
+    <h1>Quanto vou pagar com a reforma tributária?</h1>
     <p class="subtitulo">
-      Entenda, em linguagem simples, quanto você pagaria com os impostos novos
-      (IBS e CBS) — e o que fazer para se adaptar sem cair em golpe.
-    </p>
-    <p class="disclaimer" role="note">
-      <strong>Aviso importante:</strong> este site é educativo. Ele faz uma
-      <strong>simulação com premissas declaradas</strong> — não é consultoria
-      tributária, não é apuração oficial e não substitui seu contador nem a
-      calculadora oficial da Receita Federal. Número marcado como
-      <span class="selo estimativa">estimativa</span> ainda pode mudar;
-      número <span class="selo oficial">oficial</span> vem com a fonte.
+      Responda <strong>2 ou 3 perguntas simples</strong> e veja uma conta de
+      exemplo para <strong>2027</strong>, quando o imposto novo começa a valer.
     </p>
   </header>
 
   <main>
-    <section aria-labelledby="titulo-calculadora">
-      <h2 id="titulo-calculadora">1. Quanto vou pagar?</h2>
-      <form id="form-calculadora">
-        <label>
-          Seu perfil
-          <select id="perfil" name="perfil"></select>
-        </label>
-        <label>
-          Ano da simulação
-          <select id="ano" name="ano"></select>
-        </label>
-        <label>
-          Quanto você fatura por mês (R$)
-          <input id="faturamento" name="faturamento" type="number" min="0" step="0.01" value="15000" required />
-        </label>
-        <label>
-          Quanto você compra por mês com nota (R$)
-          <input id="compras" name="compras" type="number" min="0" step="0.01" value="6000" required />
-          <small>Compra com nota é o que gera crédito no regime regular e no Simples híbrido.</small>
-        </label>
-        <label>
-          Seu produto/serviço tem redução de alíquota?
-          <select id="reducao" name="reducao"></select>
-          <small>Depende do enquadramento (NCM/NBS). Na dúvida, deixe "sem redução" e confira com o contador.</small>
-        </label>
-        <details>
-          <summary>Ajustar premissas (opcional)</summary>
-          <label>
-            Alíquota total IBS+CBS do ano (%)
-            <input id="aliquota-total" name="aliquota-total" type="number" min="0" max="100" step="0.01" placeholder="Usar a tabela do ano" />
-          </label>
-          <label>
-            Alíquota do seu DAS do Simples (% do faturamento)
-            <input id="aliquota-das" name="aliquota-das" type="number" min="0" max="100" step="0.01" value="6" />
-            <small>Exemplo editável — confira sua faixa/anexo no PGDAS-D.</small>
-          </label>
-          <label>
-            Valor fixo do DAS-MEI (R$/mês)
-            <input id="das-mei" name="das-mei" type="number" min="0" step="0.01" value="90" />
-            <small>Estimativa para 2027 — confira a tabela oficial.</small>
-          </label>
-        </details>
-        <button type="submit">Calcular</button>
-      </form>
-
-      <div id="resultado" aria-live="polite"></div>
-
-      <h3>Comparando todos os perfis com os mesmos números</h3>
-      <div class="tabela-rolagem">
-        <table id="comparativo">
-          <thead>
-            <tr>
-              <th>Perfil</th>
-              <th>Imposto estimado/mês</th>
-              <th>% do faturamento</th>
-              <th>Crédito que seu cliente aproveita</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="nota">
-        Atenção: cada perfil conta uma coisa. No MEI e no Simples o valor é a
-        guia (DAS) inteira; no regime regular e no híbrido, a parte de IBS/CBS
-        é débito menos crédito. Compare com calma e confirme com seu contador.
+    <!-- O fluxo em passos (uma pergunta por tela) é montado por src/main.ts -->
+    <div id="fluxo"></div>
+    <noscript>
+      <p class="disclaimer">
+        Para fazer a conta, este site precisa do JavaScript ligado no navegador.
+        Nenhum número seu sai do seu aparelho: a conta acontece aqui mesmo.
       </p>
-    </section>
+    </noscript>
+  </main>
 
-    <section aria-labelledby="titulo-checklist">
-      <h2 id="titulo-checklist">2. Checklist de adaptação</h2>
-      <p>Escolha seu perfil na calculadora acima — a lista muda junto. Marque o que já fez:</p>
-      <ul id="checklist" class="checklist"></ul>
-    </section>
-
-    <section aria-labelledby="titulo-golpe">
-      <h2 id="titulo-golpe">3. Não caia em golpe</h2>
-      <p>A reforma é assunto novo — e golpista adora assunto novo. Fique de olho:</p>
-      <div id="anti-golpe"></div>
-    </section>
-
-    <section aria-labelledby="titulo-fontes">
-      <h2 id="titulo-fontes">Fontes oficiais para conferir</h2>
+  <footer>
+    <details>
+      <summary>Fontes oficiais para conferir</summary>
       <ul>
         <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/reforma-de-fato" rel="noopener">Reforma de Fato — Receita Federal</a> (página oficial contra boatos)</li>
         <li><a href="https://github.com/ReceitaFederal" rel="noopener">Calculadora de Tributos oficial no GitHub da Receita</a> (código aberto, licença MIT)</li>
         <li>Leis: EC 132/2023, LC 214/2025 e LC 227/2026; alíquota de referência da CBS de 2027: Resolução do Senado nº 61/2026.</li>
       </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p class="disclaimer">
-      Simulação educativa, sem cadastro e sem guardar seus números: o cálculo
-      acontece no seu navegador. Não é consultoria, não é apuração oficial e
-      não decide seu regime. Antes de decidir, confira na fonte oficial e
-      fale com seu contador.
+    </details>
+    <p class="nota">
+      Site educativo, sem cadastro e sem guardar seus números: a conta acontece
+      no seu navegador. Não é consultoria nem apuração oficial.
     </p>
   </footer>
 
