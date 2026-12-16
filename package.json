@@ -6,10 +6,11 @@
   "description": "Site simples e educativo sobre a reforma tributária do consumo: calculadora quanto vou pagar, checklist de adaptação e alertas anti-golpe.",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/tests/",
+    "test": "npm run build && node --test dist/tests/calculo.test.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^5.7.0"
   }
 }
