@@ -1,0 +1,15 @@
+{
+  "name": "reforma-tributaria-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site simples e educativo sobre a reforma tributária do consumo: calculadora quanto vou pagar, checklist de adaptação e alertas anti-golpe.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}
