@@ -54,6 +54,11 @@ h2:focus, h3:focus { outline: none; }
   overflow: hidden;
 }
 .progresso span { display: block; height: 100%; background: var(--destaque); }
+/* Larguras por classe (sem style inline, para a CSP poder ser style-src 'self') */
+.progresso .largura-33 { width: 33%; }
+.progresso .largura-50 { width: 50%; }
+.progresso .largura-67 { width: 67%; }
+.progresso .largura-100 { width: 100%; }
 
 /* Botões grandes, fáceis de tocar */
 button { font: inherit; cursor: pointer; }

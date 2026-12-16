@@ -71,6 +71,21 @@ const moedaCentavos = new Intl.NumberFormat("pt-BR", {
   currency: "BRL",
 });
 
+/**
+ * Escapa texto antes de entrar no innerHTML. Hoje todo texto interpolado é
+ * interno (motor/checklist) ou número formatado — a entrada digitada nunca
+ * volta como texto —, mas escapar mantém isso seguro se um dia entrar
+ * texto de fora (ex.: nome de produto, parâmetro de URL).
+ */
+function esc(texto: string): string {
+  return texto
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function pct(valor: number): string {
   return `${valor.toFixed(2).replace(".", ",").replace(/,?0+$/, "")}%`;
 }
@@ -95,7 +110,10 @@ function lerValor(texto: string): number | null {
   }
   const numero = Number(t);
   if (!Number.isFinite(numero) || numero < 0) return null;
-  return numero * multiplicador;
+  const valor = numero * multiplicador;
+  // Teto de sanidade: acima de R$ 1 bilhão/mês é erro de digitação, não venda.
+  if (valor > 1_000_000_000) return null;
+  return valor;
 }
 
 function valorParaCampo(valor: number): string {
@@ -114,7 +132,7 @@ function progresso(atual: number): string {
   const largura = total === null ? 33 : Math.round((atual / total) * 100);
   return `
     <p class="progresso-texto">${texto}</p>
-    <div class="progresso" aria-hidden="true"><span style="width:${largura}%"></span></div>`;
+    <div class="progresso" aria-hidden="true"><span class="largura-${largura}"></span></div>`;
 }
 
 function focarPergunta(): void {
@@ -158,8 +176,8 @@ function mostrarPergunta1(): void {
       ${OPCOES.map(
         (o) => `
         <button type="button" class="opcao" data-escolha="${o.valor}">
-          <strong>${o.titulo}</strong>
-          <span>${o.detalhe}</span>
+          <strong>${esc(o.titulo)}</strong>
+          <span>${esc(o.detalhe)}</span>
         </button>`,
       ).join("")}
     </div>
@@ -205,7 +223,7 @@ function mostrarPerguntaValor(p: PerguntaValor): void {
       <div class="campo-dinheiro">
         <span aria-hidden="true">R$</span>
         <input id="campo-valor" name="valor" type="text" inputmode="decimal"
-               autocomplete="off" placeholder="${p.placeholder}"
+               autocomplete="off" maxlength="20" placeholder="${p.placeholder}"
                value="${p.valorAtual === null ? "" : valorParaCampo(p.valorAtual)}"
                aria-describedby="erro-valor" />
       </div>
@@ -215,7 +233,7 @@ function mostrarPerguntaValor(p: PerguntaValor): void {
         ${p.exemplos
           .map(
             (e) =>
-              `<button type="button" class="exemplo" data-valor="${e.valor}">${e.rotulo}</button>`,
+              `<button type="button" class="exemplo" data-valor="${e.valor}">${esc(e.rotulo)}</button>`,
           )
           .join("")}
       </div>
@@ -384,7 +402,7 @@ function contaEmFrases(r: ResultadoCalculo): string[] {
       ];
     }
     default:
-      return r.observacoes;
+      return r.observacoes.map(esc);
   }
 }
 
@@ -428,7 +446,7 @@ function tabelaComparativo(perfilDestaque: Perfil | null): string {
           : "";
       return `
       <tr${r.perfil === perfilDestaque ? ' class="destaque"' : ""}>
-        <td>${ROTULO_SIMPLES[r.perfil]}${nota}</td>
+        <td>${esc(ROTULO_SIMPLES[r.perfil])}${nota}</td>
         <td>${moeda.format(r.impostoMensal)}</td>
         <td>${pct(r.percentualDoFaturamento)}</td>
         <td>${moeda.format(r.creditoTransferidoAoCliente)}</td>
@@ -464,15 +482,15 @@ function detalhesEAjustes(r: ResultadoCalculo | null, abrir: boolean): string {
   }).join("");
   const opcoesReducao = REDUCOES.map(
     (red) =>
-      `<option value="${red.percentual}"${red.percentual === estado.reducaoPercentual ? " selected" : ""}>${red.rotulo}</option>`,
+      `<option value="${red.percentual}"${red.percentual === estado.reducaoPercentual ? " selected" : ""}>${esc(red.rotulo)}</option>`,
   ).join("");
   const premissas = r
     ? `<h3>Premissas desta conta (oficial × estimativa)</h3>
        <ul>${r.premissas
-         .map((p) => `<li>${selo(p.tipo)} ${p.descricao}<br /><small>Fonte: ${p.fonte}</small></li>`)
+         .map((p) => `<li>${selo(p.tipo)} ${esc(p.descricao)}<br /><small>Fonte: ${esc(p.fonte)}</small></li>`)
          .join("")}</ul>
        <h3>Explicação completa</h3>
-       <ul>${r.observacoes.map((o) => `<li>${o}</li>`).join("")}</ul>`
+       <ul>${r.observacoes.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>`
     : "";
   return `
     <details id="detalhes" ${abrir ? "open" : ""}>
@@ -489,17 +507,17 @@ function detalhesEAjustes(r: ResultadoCalculo | null, abrir: boolean): string {
         </label>
         <label>
           Porcentagem do imposto novo (IBS+CBS) no ano (%)
-          <input id="aj-aliquota" type="text" inputmode="decimal" placeholder="Usar a tabela do ano"
+          <input id="aj-aliquota" type="text" inputmode="decimal" maxlength="10" placeholder="Usar a tabela do ano"
                  value="${estado.aliquotaTotalPercentual ?? ""}" />
         </label>
         <label>
           Sua guia do Simples é quantos % do que você vende?
-          <input id="aj-das" type="text" inputmode="decimal" value="${valorParaCampo(estado.aliquotaDasPercentual)}" />
+          <input id="aj-das" type="text" inputmode="decimal" maxlength="10" value="${valorParaCampo(estado.aliquotaDasPercentual)}" />
           <small>Exemplo editável — confira sua faixa no PGDAS-D ou com o contador.</small>
         </label>
         <label>
           Guia fixa do MEI (R$/mês)
-          <input id="aj-das-mei" type="text" inputmode="decimal" value="${valorParaCampo(estado.dasMeiMensal)}" />
+          <input id="aj-das-mei" type="text" inputmode="decimal" maxlength="15" value="${valorParaCampo(estado.dasMeiMensal)}" />
           <small>Estimativa para 2027 — confira a tabela oficial.</small>
         </label>
         <p id="erro-ajustes" class="erro" role="alert" hidden></p>
@@ -516,10 +534,10 @@ function secaoChecklist(perfil: Perfil): string {
       <li>
         <label>
           <input type="checkbox" id="check-${perfil}-${i}" />
-          ${item.titulo}
+          ${esc(item.titulo)}
         </label>
-        <p>${item.detalhe}</p>
-        <p class="prazo">Quando: ${item.prazo}</p>
+        <p>${esc(item.detalhe)}</p>
+        <p class="prazo">Quando: ${esc(item.prazo)}</p>
       </li>`,
     )
     .join("");
@@ -535,8 +553,8 @@ function secaoAntiGolpe(): string {
   const alertas = ALERTAS_ANTI_GOLPE.map(
     (a) => `
     <article class="alerta">
-      <h4>${a.titulo}</h4>
-      <p>${a.detalhe}</p>
+      <h4>${esc(a.titulo)}</h4>
+      <p>${esc(a.detalhe)}</p>
     </article>`,
   ).join("");
   return `
@@ -550,11 +568,11 @@ function secaoAntiGolpe(): string {
 function secaoOrientacao(): string {
   const plano = planoOrientacao(estado.escolha ?? "nao-sei", estado.vendas ?? 0);
   const lista = (itens: { titulo: string; detalhe: string }[]) =>
-    itens.map((i) => `<article class="alerta neutro"><h4>${i.titulo}</h4><p>${i.detalhe}</p></article>`).join("");
+    itens.map((i) => `<article class="alerta neutro"><h4>${esc(i.titulo)}</h4><p>${esc(i.detalhe)}</p></article>`).join("");
   return `
     <section aria-labelledby="titulo-plano">
-      <h3 id="titulo-plano">${plano.titulo}</h3>
-      ${plano.linhas.map((linha) => `<p>${linha}</p>`).join("")}
+      <h3 id="titulo-plano">${esc(plano.titulo)}</h3>
+      ${plano.linhas.map((linha) => `<p>${esc(linha)}</p>`).join("")}
     </section>
     <details>
       <summary>Exemplos para você se localizar</summary>
@@ -599,7 +617,7 @@ function mostrarResultado(abrirDetalhes = false): void {
                 : "";
             return `
             <div class="cartao-exemplo">
-              <strong>${ROTULO_SIMPLES[r.perfil]}</strong>
+              <strong>${esc(ROTULO_SIMPLES[r.perfil])}</strong>
               <span class="valor-exemplo">${moeda.format(r.impostoMensal)}<small>/mês</small></span>
               <span>${pct(r.percentualDoFaturamento)} do que você vende${nota}</span>
             </div>`;

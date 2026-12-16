@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reforma Tributária sem complicação — quanto vou pagar?</title>
   <meta name="description" content="Responda 2 ou 3 perguntas simples e veja, em linguagem do dia a dia, quanto você pagaria com os impostos novos (IBS/CBS) em 2027. Conta educativa, sem cadastro." />
+  <!-- Segurança em site estático (GitHub Pages não deixa mandar header):
+       CSP por meta limita script/estilo ao próprio site e bloqueia objeto,
+       base e envio de formulário para fora. frame-ancestors e
+       X-Content-Type-Options só existem como header — ver SEGURANCA.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+  <meta name="referrer" content="no-referrer" />
   <link rel="stylesheet" href="src/estilo.css" />
 </head>
 <body>
@@ -31,8 +37,8 @@
     <details>
       <summary>Fontes oficiais para conferir</summary>
       <ul>
-        <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/reforma-de-fato" rel="noopener">Reforma de Fato — Receita Federal</a> (página oficial contra boatos)</li>
-        <li><a href="https://github.com/ReceitaFederal" rel="noopener">Calculadora de Tributos oficial no GitHub da Receita</a> (código aberto, licença MIT)</li>
+        <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/reforma-de-fato" rel="noopener noreferrer">Reforma de Fato — Receita Federal</a> (página oficial contra boatos)</li>
+        <li><a href="https://github.com/ReceitaFederal" rel="noopener noreferrer">Calculadora de Tributos oficial no GitHub da Receita</a> (código aberto, licença MIT)</li>
         <li>Leis: EC 132/2023, LC 214/2025 e LC 227/2026; alíquota de referência da CBS de 2027: Resolução do Senado nº 61/2026.</li>
       </ul>
     </details>
