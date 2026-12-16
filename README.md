@@ -48,17 +48,34 @@ Pré-requisito: Node.js 20+.
 ```bash
 npm install
 npm test        # compila o TypeScript e roda os testes do motor
-npm run build   # gera dist/ (JavaScript do navegador)
-npx serve .     # ou qualquer servidor estático; abra o index.html servido
+npm run build   # compila e monta _site/ (o que vai ao ar)
+npx serve _site # ou qualquer servidor estático sobre a pasta _site
 ```
 
-Para publicar no GitHub Pages: crie o repositório, suba o código e em
-Settings → Pages escolha Source: **GitHub Actions**. O workflow
-`.github/workflows/pages.yml` roda os testes, compila o TypeScript e
-publica só `index.html`, `src/estilo.css` e o JavaScript compilado —
-não use "Deploy from a branch", porque o `dist/` não fica no repositório
-e a página abriria sem funcionar. Em outra hospedagem estática, sirva a
-raiz do projeto depois do `npm run build`.
+## Publicar no Cloudflare Pages
+
+O site é publicado no **Cloudflare Pages** (grátis), ligado a este
+repositório: a cada push na branch `main`, o Cloudflare compila e publica
+sozinho.
+
+Configuração do projeto no Cloudflare Pages:
+
+- **Framework preset:** None
+- **Build command:** `npm run build`
+- **Build output directory:** `_site`
+- **Root directory:** (vazio)
+- **Variável de ambiente (opcional):** `NODE_VERSION` = `22`
+
+O `npm run build` compila o TypeScript e monta a pasta `_site/` só com o
+que vai ao ar: `index.html`, `src/estilo.css`, o JavaScript compilado em
+`dist/src/` e o arquivo `_headers` (cabeçalhos de segurança que o
+Cloudflare aplica). O `dist/` e o `_site/` não ficam no repositório.
+
+Para conectar (uma vez só, com a conta do dono do projeto):
+[dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** →
+**Create** → aba **Pages** → **Connect to Git** → autorizar o GitHub →
+escolher o repositório `reforma-tributaria-simples` → preencher a
+configuração acima → **Save and Deploy**.
 
 Não há variáveis de ambiente na v1 (site 100% estático); o `.env.example`
 existe só para deixar isso explícito.

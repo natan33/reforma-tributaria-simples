@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Site simples e educativo sobre a reforma tributária do consumo: calculadora quanto vou pagar, checklist de adaptação e alertas anti-golpe.",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && rm -rf _site && mkdir -p _site/src _site/dist && cp index.html _headers _site/ && cp src/estilo.css _site/src/ && cp -r dist/src _site/dist/",
     "test": "npm run build && node --test \"dist/tests/*.test.js\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
