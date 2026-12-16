@@ -48,9 +48,13 @@ npm run build   # gera dist/ (JavaScript do navegador)
 npx serve .     # ou qualquer servidor estático; abra o index.html servido
 ```
 
-Para publicar (GitHub Pages, Vercel etc.), sirva a raiz do projeto depois
-do `npm run build` — o `index.html` carrega `dist/src/main.js` e
-`src/estilo.css`.
+Para publicar no GitHub Pages: crie o repositório, suba o código e em
+Settings → Pages escolha Source: **GitHub Actions**. O workflow
+`.github/workflows/pages.yml` roda os testes, compila o TypeScript e
+publica só `index.html`, `src/estilo.css` e o JavaScript compilado —
+não use "Deploy from a branch", porque o `dist/` não fica no repositório
+e a página abriria sem funcionar. Em outra hospedagem estática, sirva a
+raiz do projeto depois do `npm run build`.
 
 Não há variáveis de ambiente na v1 (site 100% estático); o `.env.example`
 existe só para deixar isso explícito.
